@@ -1,0 +1,35 @@
+# OS files (macOS/Windows)
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Backup files you might create manually
+*.bak
+*.backup
+*-backup.html
+*-copy.html
+
+# Log files
+*.log
+
+# Local Firebase debugging files (if any)
+firebase-debug.log
+.firebase/
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+
+# Note: DO NOT ignore these important files:
+# - products.json (your product database)
+# - *.html (all web pages)
+# - *.js (your app logic)
+# - *.css (your styles)
+# - firebaseConfig (this is public data, safe to commit)
