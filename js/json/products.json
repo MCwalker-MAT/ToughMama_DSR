@@ -1,0 +1,614 @@
+{
+  "products": [
+    {
+      "sku": "10430074",
+      "itemNo": "RC.NTMMRC-15",
+      "name": "5-cup capacity (1.0L) Modern jar type rice cooker with non stick pan",
+      "description": "5-cup capacity (1.0L) Modern jar type rice cooker with non stick pan",
+      "originalPrice": 2199,
+      "currentPrice": 2299,
+      "category": "Rice Cooker",
+      "stock": 0
+    },
+    {
+      "sku": "10430075",
+      "itemNo": "RC.NTMMRC-50",
+      "name": "10-cup capacity (1.8L) Digital low carb rice cooker",
+      "description": "10-cup capacity (1.8L) Digital low carb rice cooker, stainless steamer and non stick pan",
+      "originalPrice": 3899,
+      "currentPrice": 4299,
+      "category": "Rice Cooker",
+      "stock": 0
+    },
+    {
+      "sku": "10430076",
+      "itemNo": "CM.NTMCM-DRIP2IN1",
+      "name": "2-in-1 Automatic and Drip Coffee Maker",
+      "description": "4-6 Cups 2-in-1 Automatic and Drip White Coffee Maker; Keep warm and washable filter",
+      "originalPrice": 1499,
+      "currentPrice": 1499,
+      "category": "Coffee Maker",
+      "stock": 0
+    },
+    {
+      "sku": "39224129",
+      "itemNo": "BL.NCB-1500",
+      "name": "Commercial Blender 2.0L",
+      "description": "2.0L Ice-crushing commercial blender with stainless blades and 1500-Watt motor",
+      "originalPrice": 9999,
+      "currentPrice": 9999,
+      "category": "Blender",
+      "stock": 0
+    },
+    {
+      "sku": "39224130",
+      "itemNo": "BL.NTMBG-8",
+      "name": "Glass Blender 1.25L",
+      "description": "1.25L 3-speed piano buttom glass blender with 300-Watt full Copper motor",
+      "originalPrice": 1449,
+      "currentPrice": 1449,
+      "category": "Blender",
+      "stock": 0
+    },
+    {
+      "sku": "39224131",
+      "itemNo": "BL.NTMBG-1 BLK",
+      "name": "Glass Blender with Miller 1.5L",
+      "description": "1.5L Multi speed, glass blender with glass miller; full copper motor; 350 watts",
+      "originalPrice": 1549,
+      "currentPrice": 1599,
+      "category": "Blender",
+      "stock": 0
+    },
+    {
+      "sku": "39224132",
+      "itemNo": "BL.NTMPB-4",
+      "name": "Personal Blender 500ml",
+      "description": "500ml One-touch turbo blender with 230-Watt full-Copper motor",
+      "originalPrice": 1499,
+      "currentPrice": 1599,
+      "category": "Blender",
+      "stock": 0
+    },
+    {
+      "sku": "39224133",
+      "itemNo": "HB.NTM-SLIM2",
+      "name": "Stainless Hand Blender",
+      "description": "Stainless Hand Blender with 6 Fold Gold Titanium Blade includes accessories",
+      "originalPrice": 3549,
+      "currentPrice": 3549,
+      "category": "Hand Blender",
+      "stock": 0
+    },
+    {
+      "sku": "39224136",
+      "itemNo": "MC.NTM-MC15",
+      "name": "Multi Cooker 1.5L",
+      "description": "1.5L 5 layer handy, portable multifunctional and stackable cooker",
+      "originalPrice": 2249,
+      "currentPrice": 2299,
+      "category": "Cooker",
+      "stock": 0
+    },
+    {
+      "sku": "39224137",
+      "itemNo": "MC.NTMMC-8IN1",
+      "name": "8-in-1 Multi-Cooker 5.0L",
+      "description": "5.0 Liters 8-in-1 Multi-Cooker",
+      "originalPrice": 5199,
+      "currentPrice": 5199,
+      "category": "Cooker",
+      "stock": 0
+    },
+    {
+      "sku": "39224141",
+      "itemNo": "RO.NTMCRO-45",
+      "name": "Convection Rotisserie Oven 45L",
+      "description": "45L Capacity 3-in-1 coated black metal convection rotisserie oven with timer",
+      "originalPrice": 4999,
+      "currentPrice": 5499,
+      "category": "Oven",
+      "stock": 0
+    },
+    {
+      "sku": "39224142",
+      "itemNo": "TB.NTMTB12-ETR",
+      "name": "Turbo Broiler 12L",
+      "description": "12L round turbo broiler with stainless steel tube heating element and extender ring",
+      "originalPrice": 2699,
+      "currentPrice": 2799,
+      "category": "Broiler",
+      "stock": 0
+    },
+    {
+      "sku": "39224143",
+      "itemNo": "GS.NTMDGS-CTD",
+      "name": "Double Burner Gas Stove",
+      "description": "Double burner black coated gas stove with black trivet and China standard Burner",
+      "originalPrice": 1149,
+      "currentPrice": 1199,
+      "category": "Gas Stove",
+      "stock": 0
+    },
+    {
+      "sku": "39224144",
+      "itemNo": "GS.NTMSGS-CTD",
+      "name": "Single Burner Gas Stove",
+      "description": "Single burner gas stove black coated with black trivet Honeycomb burner",
+      "originalPrice": 599,
+      "currentPrice": 649,
+      "category": "Gas Stove",
+      "stock": 0
+    },
+    {
+      "sku": "39224145",
+      "itemNo": "IC.NTMIC-1",
+      "name": "Induction Cooker 1800W",
+      "description": "1800 Watt Ceramic plate induction cooker",
+      "originalPrice": 1999,
+      "currentPrice": 2099,
+      "category": "Cooker",
+      "stock": 0
+    },
+    {
+      "sku": "39224147",
+      "itemNo": "JK.NTMJK18-G",
+      "name": "Glass Electric Kettle 1.8L",
+      "description": "1.8L High quality electric glass kettle with LED",
+      "originalPrice": 949,
+      "currentPrice": 999,
+      "category": "Kettle",
+      "stock": 0
+    },
+    {
+      "sku": "39224150",
+      "itemNo": "HM.NTM-M6SS",
+      "name": "Hand Mixer 300W",
+      "description": "300 Watt handmixer with Stainless beater & Hooks",
+      "originalPrice": 1199,
+      "currentPrice": 1299,
+      "category": "Hand Mixer",
+      "stock": 0
+    },
+    {
+      "sku": "39224151",
+      "itemNo": "HM.NTM-M5SS",
+      "name": "Hand Mixer with Turbo 300W",
+      "description": "300 Watts handmixer Stainless beater & Hooks and turbo",
+      "originalPrice": 1549,
+      "currentPrice": 1599,
+      "category": "Hand Mixer",
+      "stock": 0
+    },
+    {
+      "sku": "39224152",
+      "itemNo": "HM.NTM-M5CSS",
+      "name": "Hand Mixer with Case 300W",
+      "description": "300 Watts Handmixer with hygienic case Stainless beater & hook",
+      "originalPrice": 1649,
+      "currentPrice": 1799,
+      "category": "Hand Mixer",
+      "stock": 0
+    },
+    {
+      "sku": "39224153",
+      "itemNo": "HM.NTM-M7B",
+      "name": "Hand Mixer with Bowl 250W",
+      "description": "250 Watts Tough Mama Hand mixer with bowl chrome plated dough hook & beater",
+      "originalPrice": 1749,
+      "currentPrice": 1749,
+      "category": "Hand Mixer",
+      "stock": 0
+    },
+    {
+      "sku": "39224154",
+      "itemNo": "HM.NTM-M5B",
+      "name": "Hand Mixer with Bowl 300W",
+      "description": "300 Watts handmixer Stainless beater & Hooks, Turbo and with BOWL",
+      "originalPrice": 2399,
+      "currentPrice": 2599,
+      "category": "Hand Mixer",
+      "stock": 0
+    },
+    {
+      "sku": "39224155",
+      "itemNo": "RC.NRC6-M GRY",
+      "name": "Drum Type Rice Cooker 0.6L",
+      "description": "3-cup capacity (0.6L) drum type rice cooker with glass lid and aluminum pan",
+      "originalPrice": 999,
+      "currentPrice": 1099,
+      "category": "Rice Cooker",
+      "stock": 0
+    },
+    {
+      "sku": "39224156",
+      "itemNo": "RC.NTMRC15-1G",
+      "name": "Straight Type Rice Cooker 1.5L",
+      "description": "8-cup capacity (1.5L) straight type with glass lid and aluminum pan; no steamer (Silver/Gold)",
+      "originalPrice": 1099,
+      "currentPrice": 1199,
+      "category": "Rice Cooker",
+      "stock": 0
+    },
+    {
+      "sku": "39224157",
+      "itemNo": "RC.NTMRC18-1G",
+      "name": "Straight Type Rice Cooker 1.8L",
+      "description": "10-cup capacity (1.8L) straight type with glass lid and aluminum pan; no steamer (Silver/Gold)",
+      "originalPrice": 1399,
+      "currentPrice": 1399,
+      "category": "Rice Cooker",
+      "stock": 0
+    },
+    {
+      "sku": "39224158",
+      "itemNo": "FS.NTM-FS1",
+      "name": "Stackable Steamer 9.0L",
+      "description": "9.0L, 3 layer white oval stackable steamer",
+      "originalPrice": 2399,
+      "currentPrice": 2399,
+      "category": "Cookware",
+      "stock": 0
+    },
+    {
+      "sku": "39225718",
+      "itemNo": "EG.NTM-EG3",
+      "name": "Duo Electric Griller",
+      "description": "Non Stick Duo Electric Griller with 2-in-1 reversible plate",
+      "originalPrice": 3899,
+      "currentPrice": 4299,
+      "category": "Griller",
+      "stock": 0
+    },
+    {
+      "sku": "39225720",
+      "itemNo": "WD.NTMWDSC-3",
+      "name": "Water Dispenser",
+      "description": "Top load compressor cooling with stylish curved design and front cup holder",
+      "originalPrice": 8249,
+      "currentPrice": 8249,
+      "category": "Water Dispenser",
+      "stock": 0
+    },
+    {
+      "sku": "39229362",
+      "itemNo": "RC.NTMRC15-JSS",
+      "name": "Jar Type Rice Cooker 1.5L Stainless",
+      "description": "8-cup capacity (1.5L) stainless body rice cooker with steamer and non stick pan",
+      "originalPrice": 1649,
+      "currentPrice": 1799,
+      "category": "Rice Cooker",
+      "stock": 0
+    },
+    {
+      "sku": "39230062",
+      "itemNo": "IC.NTM-IFRIC3",
+      "name": "Infrared Cooker 2000W",
+      "description": "2000-Watt Full Crystal glass top infrared cooker with stainless body",
+      "originalPrice": 3499,
+      "currentPrice": 3499,
+      "category": "Cooker",
+      "stock": 0
+    },
+    {
+      "sku": "39230063",
+      "itemNo": "AF.NTM-AF4",
+      "name": "Air Fryer 4L",
+      "description": "4-Liter 1400 Watts drawer type airfryer with temperature and time control settings",
+      "originalPrice": 4149,
+      "currentPrice": 4149,
+      "category": "Air Fryer",
+      "stock": 0
+    },
+    {
+      "sku": "39230064",
+      "itemNo": "AF.NTM-AF8",
+      "name": "Air Fryer 8L",
+      "description": "8-Liter drawer type airfryer with temperature and time control settings",
+      "originalPrice": 4949,
+      "currentPrice": 4949,
+      "category": "Air Fryer",
+      "stock": 0
+    },
+    {
+      "sku": "39230065",
+      "itemNo": "EPC.NTM-EPC6",
+      "name": "Electric Pressure Cooker 6.0L",
+      "description": "6.0L Digital LED Display Electric Pressure Cooker",
+      "originalPrice": 4499,
+      "currentPrice": 4799,
+      "category": "Pressure Cooker",
+      "stock": 0
+    },
+    {
+      "sku": "39231199",
+      "itemNo": "RO.NTMCRO-32",
+      "name": "4-in-1 Oven 32L",
+      "description": "DO IT ALL 32L Cap 4-in-1 Oven that can Airfry, Bake Roast & Toast - Rust Free painted body",
+      "originalPrice": 6499,
+      "currentPrice": 6499,
+      "category": "Oven",
+      "stock": 0
+    },
+    {
+      "sku": "39231488",
+      "itemNo": "AFO.NTM-AFO23SS",
+      "name": "3-in-1 Air Fryer Oven 23L Stainless",
+      "description": "23 L 3-in-1 Air fryer, Convection oven and Toaster with Stainless Steel body",
+      "originalPrice": 8249,
+      "currentPrice": 8999,
+      "category": "Air Fryer Oven",
+      "stock": 0
+    },
+    {
+      "sku": "39231489",
+      "itemNo": "AFO.NTM-AFO23",
+      "name": "3-in-1 Air Fryer Oven 23L Black",
+      "description": "23 L 3-in-1 Air fryer, Convection oven and Toaster with Sleek black coated body",
+      "originalPrice": 7149,
+      "currentPrice": 7149,
+      "category": "Air Fryer Oven",
+      "stock": 0
+    },
+    {
+      "sku": "39231490",
+      "itemNo": "RO.NTMCRO-55",
+      "name": "Convection Rotisserie Oven 55L",
+      "description": "55L Capacity 3-in-1 stainless body convection rotisserie oven with timer",
+      "originalPrice": 7999,
+      "currentPrice": 8799,
+      "category": "Oven",
+      "stock": 0
+    },
+    {
+      "sku": "39231491",
+      "itemNo": "RC.NTMRC18-6IN1",
+      "name": "6-in-1 Ultimate Rice Cooker 1.8L",
+      "description": "10-cup capacity (1.8L) 6-in-1 ultimate cooker with stainless body; glass lid and 30% thicker honeycomb coated pan",
+      "originalPrice": 2899,
+      "currentPrice": 2899,
+      "category": "Rice Cooker",
+      "stock": 0
+    },
+    {
+      "sku": "39233673",
+      "itemNo": "RC.NRC18-IS",
+      "name": "Drum Type Rice Cooker 1.8L",
+      "description": "10-cup capacity (1.8L) drum type with glass lid and aluminum, space-saving steamer",
+      "originalPrice": 1699,
+      "currentPrice": 1799,
+      "category": "Rice Cooker",
+      "stock": 0
+    },
+    {
+      "sku": "39233674",
+      "itemNo": "MP.NTM-MP15SS",
+      "name": "Multi-cook Pot 1.5L",
+      "description": "1.5 L Multi-cook pot with Stainless steel body with non-stick coating (White/Black)",
+      "originalPrice": 899,
+      "currentPrice": 949,
+      "category": "Cookware",
+      "stock": 0
+    },
+    {
+      "sku": "39240293",
+      "itemNo": "FP.NTM-FP1",
+      "name": "Food Processor 2.0L",
+      "description": "2-speed 2.0L Electric Processor with chopping, shredding and slicing blade",
+      "originalPrice": 2949,
+      "currentPrice": 3099,
+      "category": "Food Processor",
+      "stock": 0
+    },
+    {
+      "sku": "39240695",
+      "itemNo": "FP.NTM-5IN1FG",
+      "name": "5-in-1 Food Genie Multiprep",
+      "description": "5-in-1 Food Genie Multiprep Appliances 150 Watts",
+      "originalPrice": 3549,
+      "currentPrice": 3549,
+      "category": "Food Processor",
+      "stock": 0
+    },
+    {
+      "sku": "39240696",
+      "itemNo": "JK.NTMJK18-SS7",
+      "name": "Electric Kettle 1.8L Dual Color",
+      "description": "1.8L Dual Color Plastic concealed heating kettle with illuminated water level indicator",
+      "originalPrice": 1099,
+      "currentPrice": 1199,
+      "category": "Kettle",
+      "stock": 0
+    },
+    {
+      "sku": "39249928",
+      "itemNo": "AF.NTMAF-3.5L",
+      "name": "Glass Air Fryer 3.5L",
+      "description": "3.5 Liters drawer type glass airfryer",
+      "originalPrice": 3299,
+      "currentPrice": 3599,
+      "category": "Air Fryer",
+      "stock": 0
+    },
+    {
+      "sku": "39249929",
+      "itemNo": "BL.NTM-CB800",
+      "name": "Household Blender 1.5L",
+      "description": "1.5L Light duty multi-speed household blender with 800-Watt full Copper motor",
+      "originalPrice": 2899,
+      "currentPrice": 3099,
+      "category": "Blender",
+      "stock": 0
+    },
+    {
+      "sku": "39254283",
+      "itemNo": "RC.NTMRC15-JHC CPR",
+      "name": "Jar Type Rice Cooker 1.5L",
+      "description": "8-cup capacity (1.5L) stainless steel jar type with steamer and honeycomb pan",
+      "originalPrice": 2199,
+      "currentPrice": 2299,
+      "category": "Rice Cooker",
+      "stock": 0
+    },
+    {
+      "sku": "39256565",
+      "itemNo": "RC.NTMRC18-JHC CPR",
+      "name": "Jar Type Rice Cooker 1.8L",
+      "description": "10-cup capacity (1.8L) stainless steel jar type with steamer and honeycomb pan",
+      "originalPrice": 2599,
+      "currentPrice": 2799,
+      "category": "Rice Cooker",
+      "stock": 0
+    },
+    {
+      "sku": "39256596",
+      "itemNo": "EF.NTM16-XM7 WHITE",
+      "name": "Stand and Desk Fan 16-inch",
+      "description": "16-inch 4 speed, 2-in-1 7-leaf stand and desk fan",
+      "originalPrice": 2745,
+      "currentPrice": 2745,
+      "category": "Fan",
+      "stock": 0
+    },
+    {
+      "sku": "39256628",
+      "itemNo": "MC.NTM-PMC7IN1",
+      "name": "Multi Function Stackable Cooker",
+      "description": "Patented 5 layer, portable Multi function stackable cooker with stainless cover",
+      "originalPrice": 1999,
+"currentPrice": 2099,
+      "category": "Cooker",
+      "stock": 0
+    },
+    {
+      "sku": "39257613",
+      "itemNo": "CM.NTMCM-10SS",
+      "name": "Coffee Maker with Stainless Carafe",
+      "description": "10-12 cups Coffee Maker with stainless Carafe, keep warm function and washable filter",
+      "originalPrice": 1999,
+      "currentPrice": 2099,
+      "category": "Coffee Maker",
+      "stock": 0
+    },
+    {
+      "sku": "39257614",
+      "itemNo": "JK.NTMJK18-DL5",
+      "name": "Double Layer Kettle 1.8L",
+      "description": "1.8L Double Layer kettle with full color matte design (GREEN/White)",
+      "originalPrice": 999,
+      "currentPrice": 999,
+      "category": "Kettle",
+      "stock": 0
+    },
+    {
+      "sku": "39257615",
+      "itemNo": "HM.NTM-HTM1",
+      "name": "Hotdog Waffle Maker",
+      "description": "Cool touch Hotdog Waffle Maker",
+      "originalPrice": 1099,
+      "currentPrice": 1199,
+      "category": "Kitchen Appliance",
+      "stock": 0
+    },
+    {
+      "sku": "39258447",
+      "itemNo": "SM.NTM-MINI3IN1",
+      "name": "Mini 3-in-1 Griller",
+      "description": "Mini 3-in-1 Griller, Sandwich and Waffle Maker",
+      "originalPrice": 1199,
+      "currentPrice": 1299,
+      "category": "Kitchen Appliance",
+      "stock": 0
+    },
+    {
+      "sku": "39258448",
+      "itemNo": "PM.NTM-POP",
+      "name": "Personal Popcorn Maker",
+      "description": "60 Grams Cap Personal popcorn maker with safety cover & auto shut-off",
+      "originalPrice": 999,
+      "currentPrice": 1099,
+      "category": "Kitchen Appliance",
+      "stock": 0
+    },
+    {
+      "sku": "39258449",
+      "itemNo": "GST.NTM-HHI2",
+      "name": "2-in-1 Handheld Iron and Steamer",
+      "description": "2in1 Handheld Iron and Steamer, 60 Sec rapid heating, 800 watts",
+      "originalPrice": 1199,
+      "currentPrice": 1299,
+      "category": "Iron",
+      "stock": 0
+    },
+    {
+      "sku": "39258964",
+      "itemNo": "JK.TMT-EK18-1",
+      "name": "Enamel Double Layer Kettle",
+      "description": "1.8L Enamel Double Layer Finish Kettle with Strix Controller - Tough By Tough Mama",
+      "originalPrice": 1999,
+      "currentPrice": 1999,
+      "category": "Kettle",
+      "stock": 0
+    },
+    {
+      "sku": "39258965",
+      "itemNo": "OT.TMBT-2",
+      "name": "Bread Toaster 2 Slice",
+      "description": "2 Slice Beige Enamel Finish Bread Toaster - Tough by Tough Mama Collection",
+      "originalPrice": 2399,
+      "currentPrice": 2399,
+      "category": "Toaster",
+      "stock": 0
+    },
+    {
+      "sku": "39258966",
+      "itemNo": "FI.NTMFTI-1",
+      "name": "Travel Steam Iron",
+      "description": "Travel Steam Iron with foldable handle and temperature control",
+      "originalPrice": 999,
+      "currentPrice": 999,
+      "category": "Iron",
+      "stock": 0
+    },
+    {
+      "sku": "39272321",
+      "itemNo": "NTMRF8",
+      "name": "8 Inch Rechargable Fan",
+      "description": "Tough Mama NTMRF8 8 Inch Rechargable Fan w/ LED A",
+      "originalPrice": 1499,
+      "currentPrice": 1499,
+      "category": "Fan",
+      "stock": 0
+    },
+    {
+      "sku": "39272320",
+      "itemNo": "CRF-2829",
+      "name": "9 Inch Rechargable Fan 5 Leaf",
+      "description": "Tough Mama CRF2829 9 Inch Rechargable Fan 5 leaf",
+      "originalPrice": 3299,
+      "currentPrice": 3299,
+      "category": "Fan",
+      "stock": 0
+    },
+    {
+      "sku": "39272319",
+      "itemNo": "CDCF-7",
+      "name": "Cool Daddy Clip Fan 7 inches",
+      "description": "Tough Mama CDCF-7 cool daddy clip Fan 7 inches CDC",
+      "originalPrice": 649,
+      "currentPrice": 649,
+      "category": "Fan",
+      "stock": 0
+    },
+    {
+      "sku": "39272318",
+      "itemNo": "NTMRF-6212",
+      "name": "12 Inch Rechargable Table Fan",
+      "description": "Tough Mama NTMRF-6212 12 Inch Rechargable tablefan",
+      "originalPrice": 3799,
+      "currentPrice": 3799,
+      "category": "Fan",
+      "stock": 0
+    }
+  ]
+}

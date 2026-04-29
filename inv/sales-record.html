@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <link rel="icon" type="image/png" href="../images/title_logo.png">
+    <title>Sales Records</title>
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .record-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+        .stat-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+        }
+        .stat-card .number {
+            font-size: 28px;
+            font-weight: bold;
+        }
+        .filter-section {
+            margin-bottom: 20px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            align-items: flex-end;
+        }
+        .filter-group {
+            flex: 1;
+            min-width: 150px;
+        }
+        .filter-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            font-size: 12px;
+            color: #666;
+        }
+        .filter-group select, .filter-group input {
+            width: 100%;
+            padding: 8px 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+        }
+        .filter-group button {
+            padding: 8px 20px;
+            background: #DF2E74;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+        .export-btn {
+            background: #28a745;
+        }
+        .summary-row {
+            background: #f8f9fa;
+            font-weight: bold;
+        }
+        .chart-container {
+            margin-top: 20px;
+            padding: 20px;
+            background: white;
+            border-radius: 10px;
+        }
+        canvas {
+            max-height: 300px;
+        }
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <button class="menuBtn" onclick="toggleMenu()">
+            <i class="fas fa-bars"></i>
+        </button>
+        <h2>TOUGH MAMA - SALES RECORDS</h2>
+        <button onclick="logout()">
+            <i class="fas fa-sign-out-alt"></i> Logout
+        </button>
+    </div>
+
+    <div id="sidebar" class="sidebar hidden">
+        <div class="sidebar-header">
+            <h3>Menu</h3>
+            <button class="close-sidebar" onclick="toggleMenu()">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="user-info">
+            <i class="fas fa-store"></i>
+            <p>Branch: <span id="branchName">Loading...</span></p>
+        </div>
+        <hr>
+        <a href="../dashboard.html">
+            <i class="fas fa-chart-line"></i> Dashboard
+        </a>
+        <a href="inventory.html">
+            <i class="fas fa-boxes"></i> Inventory Stocks
+        </a>
+        <a href="delivery.html">
+            <i class="fas fa-truck"></i> Delivery/P.O.
+        </a>
+        <a href="sales-record.html">
+            <i class="fas fa-calendar-alt"></i> Sales Record
+        </a>
+        <hr>
+        <a href="#" onclick="logout()">
+            <i class="fas fa-sign-out-alt"></i> Logout
+        </a>
+    </div>
+
+    <div id="overlay" class="overlay hidden" onclick="toggleMenu()"></div>
+
+    <div class="main">
+        <div class="record-stats">
+            <div class="stat-card">
+                <h4>Total Sales</h4>
+                <div class="number" id="totalSales">₱0</div>
+            </div>
+            <div class="stat-card">
+                <h4>Total Quantity Sold</h4>
+                <div class="number" id="totalQuantity">0</div>
+            </div>
+            <div class="stat-card">
+                <h4>Average Daily Sales</h4>
+                <div class="number" id="avgDaily">₱0</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3><i class="fas fa-filter"></i> Filter Records</h3>
+            <div class="filter-section">
+                <div class="filter-group">
+                    <label>Period</label>
+                    <select id="periodSelect" onchange="toggleDateInputs()">
+                        <option value="daily">Daily</option>
+                        <option value="monthly">Monthly</option>
+                        <option value="yearly">Yearly</option>
+                        <option value="custom">Custom Range</option>
+                    </select>
+                </div>
+                <div class="filter-group" id="monthGroup">
+                    <label>Month</label>
+                    <select id="monthSelect">
+                        <option value="1">January</option>
+                        <option value="2">February</option>
+                        <option value="3">March</option>
+                        <option value="4">April</option>
+                        <option value="5">May</option>
+                        <option value="6">June</option>
+                        <option value="7">July</option>
+                        <option value="8">August</option>
+                        <option value="9">September</option>
+                        <option value="10">October</option>
+                        <option value="11">November</option>
+                        <option value="12">December</option>
+                    </select>
+                </div>
+                <div class="filter-group" id="yearGroup">
+                    <label>Year</label>
+                    <select id="yearSelect"></select>
+                </div>
+                <div class="filter-group" id="dateRangeGroup" style="display:none;">
+                    <label>From Date</label>
+                    <input type="date" id="fromDate">
+                    <label>To Date</label>
+                    <input type="date" id="toDate">
+                </div>
+                <div class="filter-group">
+                    <button onclick="applyFilter()">Apply Filter</button>
+                    <button onclick="exportToCSV()" class="export-btn" style="background:#28a745; margin-left:10px;">
+                        <i class="fas fa-download"></i> Export CSV
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3><i class="fas fa-chart-line"></i> Sales Chart</h3>
+            <div class="chart-container">
+                <canvas id="salesChart"></canvas>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3><i class="fas fa-table"></i> Sales Details</h3>
+            <div class="table-wrapper">
+                <table id="salesTable">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Product Model</th>
+                            <th>Quantity</th>
+                            <th>Unit Price</th>
+                            <th>Gross Amount</th>
+                        </tr>
+                    </thead>
+                    <tbody id="recordTbody">
+                        <tr>
+                            <td colspan="5" style="text-align:center;">
+                                <i class="fas fa-spinner fa-spin"></i> Loading...
+                            </td>
+                        </tr>
+                    </tbody>
+                    <tfoot id="recordTfoot">
+                        <tr class="summary-row">
+                            <td colspan="4" style="text-align:right;"><strong>TOTAL:</strong></td>
+                            <td><strong id="footerTotal">₱0</strong></td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script type="module" src="../.js/sales-record.js"></script>
+</body>
+</html>

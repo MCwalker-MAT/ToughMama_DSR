@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <link rel="icon" type="image/png" href="../images/title_logo.png">
+    <title>Inventory Management</title>
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .inventory-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+        .stat-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+        }
+        .stat-card h4 {
+            font-size: 14px;
+            opacity: 0.9;
+            margin-bottom: 10px;
+        }
+        .stat-card .number {
+            font-size: 28px;
+            font-weight: bold;
+        }
+        .low-stock {
+            background-color: #fff3cd;
+            color: #856404;
+        }
+        .out-of-stock {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+        .in-stock {
+            background-color: #d4edda;
+            color: #155724;
+        }
+        .stock-badge {
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+        .modal-content {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            max-width: 500px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        .edit-btn, .delete-btn {
+            padding: 5px 10px;
+            margin: 0 3px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+        .edit-btn {
+            background: #4CAF50;
+            color: white;
+        }
+        .delete-btn {
+            background: #f44336;
+            color: white;
+        }
+        
+        .custom-select-container {
+            position: relative;
+            width: 100%;
+        }
+        .custom-select-input {
+            width: 100%;
+            padding: 12px 12px 12px 40px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 14px;
+            background: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .custom-select-input:focus {
+            outline: none;
+            border-color: #DF2E74;
+            box-shadow: 0 0 0 3px rgba(223, 46, 116, 0.1);
+        }
+        .custom-select-dropdown {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            max-height: 280px;
+            overflow-y: auto;
+            z-index: 1000;
+            display: none;
+            margin-top: 4px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        .custom-select-dropdown.show {
+            display: block;
+        }
+        .custom-select-option {
+            padding: 10px 15px;
+            cursor: pointer;
+            border-bottom: 1px solid #f0f0f0;
+            transition: background 0.2s;
+        }
+        .custom-select-option:hover {
+            background: #f8f9fa;
+        }
+        .no-results {
+            padding: 12px;
+            text-align: center;
+            color: #999;
+            font-style: italic;
+        }
+        .input-group {
+            position: relative;
+        }
+        .input-icon {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #999;
+            font-size: 14px;
+            z-index: 2;
+        }
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            align-items: end;
+        }
+        .product-details-preview {
+            background: #f8f9fa;
+            padding: 12px;
+            border-radius: 8px;
+            margin-top: 15px;
+            font-size: 13px;
+            display: none;
+            border-left: 3px solid #DF2E74;
+        }
+        .product-details-preview.show {
+            display: block;
+        }
+        
+        .custom-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(5px);
+            z-index: 10000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: fadeIn 0.3s ease;
+        }
+        .modal-content-custom {
+            background: white;
+            border-radius: 24px;
+            width: 90%;
+            max-width: 420px;
+            overflow: hidden;
+            animation: slideUpModal 0.3s ease;
+        }
+        .modal-header-custom {
+            padding: 24px 20px 16px;
+            text-align: center;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        .modal-header-custom i {
+            font-size: 56px;
+            margin-bottom: 12px;
+        }
+        .modal-header-custom h3 {
+            font-size: 22px;
+            margin: 0;
+            color: #1a1a2e;
+        }
+        .modal-body-custom {
+            padding: 24px 20px;
+            text-align: center;
+            color: #555;
+        }
+        .modal-footer-custom {
+            padding: 16px 20px 24px;
+            display: flex;
+            gap: 12px;
+            border-top: 1px solid #f0f0f0;
+        }
+        .modal-footer-custom button {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 12px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .btn-primary-custom {
+            background: linear-gradient(135deg, #DF2E74 0%, #764ba2 100%);
+            color: white;
+        }
+        .btn-secondary-custom {
+            background: #e9ecef;
+            color: #495057;
+        }
+        .btn-danger-custom {
+            background: #dc3545;
+            color: white;
+        }
+        .custom-toast {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #1a1a2e;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 50px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            z-index: 10001;
+            animation: slideUpModal 0.3s ease;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+            max-width: 90%;
+            font-size: 14px;
+        }
+        .custom-toast.toast-success { background: #28a745; }
+        .custom-toast.toast-error { background: #dc3545; }
+        .custom-toast.toast-warning { background: #ffc107; color: #333; }
+        .custom-toast.toast-info { background: #17a2b8; }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        @keyframes slideUpModal {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <button class="menuBtn" onclick="toggleMenu()">
+            <i class="fas fa-bars"></i>
+        </button>
+        <h2>TOUGH MAMA - INVENTORY</h2>
+        <button onclick="logout()">
+            <i class="fas fa-sign-out-alt"></i> Logout
+        </button>
+    </div>
+
+    <div id="sidebar" class="sidebar hidden">
+        <div class="sidebar-header">
+            <h3>Menu</h3>
+            <button class="close-sidebar" onclick="toggleMenu()">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="user-info">
+            <i class="fas fa-store"></i>
+            <p>Branch: <span id="branchName">Loading...</span></p>
+        </div>
+        <hr>
+        <a href="../dashboard.html">
+            <i class="fas fa-chart-line"></i> Dashboard
+        </a>
+        <a href="products-available.html">
+            <i class="fas fa-box-open"></i> Products Available
+        </a>
+        <a href="inventory.html">
+            <i class="fas fa-boxes"></i> Inventory Stocks
+        </a>
+        <a href="delivery.html">
+            <i class="fas fa-truck"></i> Delivery/P.O.
+        </a>
+        <a href="sales-record.html">
+            <i class="fas fa-calendar-alt"></i> Sales Record
+        </a>
+        <hr>
+        <a href="#" onclick="logout()">
+            <i class="fas fa-sign-out-alt"></i> Logout
+        </a>
+    </div>
+
+    <div id="overlay" class="overlay hidden" onclick="toggleMenu()"></div>
+
+    <div class="main">
+        <div class="inventory-stats">
+            <div class="stat-card">
+                <h4>Total Products</h4>
+                <div class="number" id="totalProducts">0</div>
+            </div>
+            <div class="stat-card">
+                <h4>Low Stock Items</h4>
+                <div class="number" id="lowStockCount">0</div>
+            </div>
+            <div class="stat-card">
+                <h4>Total Value</h4>
+                <div class="number" id="totalValue">₱0</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3><i class="fas fa-plus-circle"></i> Add/Update Stock</h3>
+            <div class="form-grid">
+                <div class="input-group">
+                    <i class="fas fa-box input-icon"></i>
+                    <div class="custom-select-container">
+                        <input type="text" id="productSearchInput" class="custom-select-input" placeholder="Search product by Item No, SKU or name..." autocomplete="off">
+                        <div id="productDropdown" class="custom-select-dropdown"></div>
+                    </div>
+                    <input type="hidden" id="selectedProductModel" value="">
+                    <input type="hidden" id="selectedProductItemNo" value="">
+                </div>
+                
+                <div class="input-group">
+                    <i class="fas fa-hashtag input-icon"></i>
+                    <input type="number" id="stockQuantity" placeholder="Quantity" min="0">
+                </div>
+                
+                <div class="input-group">
+                    <i class="fas fa-tag input-icon"></i>
+                    <input type="number" id="reorderPoint" placeholder="Reorder Point (min stock)" min="0" value="5">
+                </div>
+                
+                <button onclick="updateStock()">
+                    <i class="fas fa-save"></i> Update Stock
+                </button>
+            </div>
+            
+            <div id="productDetailsPreview" class="product-details-preview">
+                <i class="fas fa-info-circle"></i> 
+                <span id="previewProductName"></span>
+                <span id="previewProductPrice"></span>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3><i class="fas fa-boxes"></i> Current Inventory</h3>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Product Model</th>
+                            <th>Current Stock</th>
+                            <th>Reorder Point</th>
+                            <th>Status</th>
+                            <th>Unit Price</th>
+                            <th>Last Updated</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="inventoryTbody">
+                        <tr>
+                            <td colspan="7" style="text-align:center;">
+                                <i class="fas fa-spinner fa-spin"></i> Loading...
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="editModal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3>Edit Stock</h3>
+            <button onclick="closeModal()" style="background:none; border:none; font-size:24px; cursor:pointer;">&times;</button>
+        </div>
+        <div class="input-group">
+            <i class="fas fa-box input-icon"></i>
+            <input type="text" id="editProductName" readonly>
+        </div>
+        <div class="input-group">
+            <i class="fas fa-hashtag input-icon"></i>
+            <input type="number" id="editQuantity" placeholder="Quantity">
+        </div>
+        <div class="input-group">
+            <i class="fas fa-tag input-icon"></i>
+            <input type="number" id="editReorderPoint" placeholder="Reorder Point">
+        </div>
+        <button onclick="saveEdit()">Save Changes</button>
+    </div>
+</div>
+
+<script type="module" src="../.js/inventory.js"></script>
+</body>
+</html>

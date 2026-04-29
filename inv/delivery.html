@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <link rel="icon" type="image/png" href="../images/title_logo.png">
+    <title>Delivery / Purchase Order</title>
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .delivery-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+        .stat-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+        }
+        .stat-card .number {
+            font-size: 28px;
+            font-weight: bold;
+        }
+        .filter-section {
+            margin-bottom: 20px;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .filter-section select, .filter-section input {
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+        }
+        .status-pending {
+            background-color: #ffc107;
+            color: #000;
+            padding: 3px 8px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        .status-received {
+            background-color: #28a745;
+            color: white;
+            padding: 3px 8px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        .status-cancelled {
+            background-color: #dc3545;
+            color: white;
+            padding: 3px 8px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        .receive-btn {
+            background: #28a745;
+            color: white;
+            padding: 5px 10px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .delete-btn {
+            background: #dc3545;
+            color: white;
+            padding: 5px 10px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+        .modal-content {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            max-width: 500px;
+            width: 90%;
+        }
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        .fixed-supplier {
+            background: #f0f0f0;
+            padding: 12px;
+            border-radius: 8px;
+            width: 100%;
+            font-size: 14px;
+            color: #333;
+            border: 1px solid #ddd;
+        }
+        .fixed-supplier i {
+            color: #28a745;
+            margin-right: 8px;
+        }
+        .product-info {
+            font-size: 12px;
+            color: #666;
+            margin-top: 4px;
+        }
+        .custom-select-container {
+            position: relative;
+            width: 100%;
+        }
+        .custom-select-input {
+            width: 100%;
+            padding: 12px 12px 12px 40px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 14px;
+            background: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .custom-select-input:focus {
+            outline: none;
+            border-color: #DF2E74;
+            box-shadow: 0 0 0 3px rgba(223, 46, 116, 0.1);
+        }
+        .custom-select-dropdown {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            max-height: 280px;
+            overflow-y: auto;
+            z-index: 1000;
+            display: none;
+            margin-top: 4px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        .custom-select-dropdown.show {
+            display: block;
+        }
+        .custom-select-option {
+            padding: 12px 15px;
+            cursor: pointer;
+            border-bottom: 1px solid #f0f0f0;
+            transition: background 0.2s;
+        }
+        .custom-select-option:hover {
+            background: #f8f9fa;
+        }
+        .custom-select-option.selected {
+            background: #e3f2fd;
+            border-left: 3px solid #DF2E74;
+        }
+        .no-results {
+            padding: 15px;
+            text-align: center;
+            color: #999;
+            font-style: italic;
+        }
+        .input-group {
+            position: relative;
+        }
+        .input-icon {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #999;
+            font-size: 14px;
+            z-index: 2;
+        }
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            align-items: end;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <button class="menuBtn" onclick="toggleMenu()">
+            <i class="fas fa-bars"></i>
+        </button>
+        <h2>TOUGH MAMA - DELIVERY/P.O.</h2>
+        <button onclick="logout()">
+            <i class="fas fa-sign-out-alt"></i> Logout
+        </button>
+    </div>
+
+    <div id="sidebar" class="sidebar hidden">
+        <div class="sidebar-header">
+            <h3>Menu</h3>
+            <button class="close-sidebar" onclick="toggleMenu()">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="user-info">
+            <i class="fas fa-store"></i>
+            <p>Branch: <span id="branchName">Loading...</span></p>
+        </div>
+        <hr>
+        <a href="../dashboard.html">
+            <i class="fas fa-chart-line"></i> Dashboard
+        </a>
+        <a href="inventory.html">
+            <i class="fas fa-boxes"></i> Inventory Stocks
+        </a>
+        <a href="delivery.html">
+            <i class="fas fa-truck"></i> Delivery/P.O.
+        </a>
+        <a href="sales-record.html">
+            <i class="fas fa-calendar-alt"></i> Sales Record
+        </a>
+        <hr>
+        <a href="#" onclick="logout()">
+            <i class="fas fa-sign-out-alt"></i> Logout
+        </a>
+    </div>
+
+    <div id="overlay" class="overlay hidden" onclick="toggleMenu()"></div>
+
+    <div class="main">
+        <div class="delivery-stats">
+            <div class="stat-card">
+                <h4>Total Orders</h4>
+                <div class="number" id="totalOrders">0</div>
+            </div>
+            <div class="stat-card">
+                <h4>Pending Delivery</h4>
+                <div class="number" id="pendingOrders">0</div>
+            </div>
+            <div class="stat-card">
+                <h4>Total Amount</h4>
+                <div class="number" id="totalAmount">₱0</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3><i class="fas fa-plus-circle"></i> Create Purchase Order</h3>
+            <div class="form-grid">
+                <div class="input-group">
+                    <i class="fas fa-calendar input-icon"></i>
+                    <input type="date" id="orderDate">
+                </div>
+                <div class="input-group">
+                    <i class="fas fa-box input-icon"></i>
+                    <div class="custom-select-container">
+                        <input type="text" id="productSearchInput" class="custom-select-input" placeholder="Search product by Item No, SKU or name..." autocomplete="off">
+                        <div id="productDropdown" class="custom-select-dropdown"></div>
+                    </div>
+                    <input type="hidden" id="selectedProductSku" value="">
+                    <input type="hidden" id="selectedProductPrice" value="">
+                </div>
+                <div class="input-group">
+                    <i class="fas fa-hashtag input-icon"></i>
+                    <input type="number" id="orderQuantity" placeholder="Quantity" min="1">
+                </div>
+                <div class="input-group">
+                    <i class="fas fa-building input-icon"></i>
+                    <div class="fixed-supplier">
+                        <i class="fas fa-check-circle"></i> CHERENZ GLOBAL MANUFACTURING INC.
+                    </div>
+                    <input type="hidden" id="supplier" value="CHERENZ GLOBAL MANUFACTURING INC.">
+                </div>
+                <button onclick="createPurchaseOrder()">
+                    <i class="fas fa-save"></i> Create P.O.
+                </button>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3><i class="fas fa-list"></i> Purchase Orders</h3>
+            <div class="filter-section">
+                <select id="statusFilter" onchange="filterOrders()">
+                    <option value="all">All Orders</option>
+                    <option value="pending">Pending</option>
+                    <option value="received">Received</option>
+                    <option value="cancelled">Cancelled</option>
+                </select>
+                <input type="date" id="dateFilter" onchange="filterOrders()" placeholder="Filter by date">
+            </div>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Order #</th>
+                            <th>Date</th>
+                            <th>Product (Item No)</th>
+                            <th>Qty</th>
+                            <th>Unit Price</th>
+                            <th>Total</th>
+                            <th>Supplier</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="ordersTbody">
+                        <tr>
+                            <td colspan="9" style="text-align:center;">
+                                <i class="fas fa-spinner fa-spin"></i> Loading...
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Receive Modal -->
+<div id="receiveModal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3>Receive Order</h3>
+            <button onclick="closeReceiveModal()" style="background:none; border:none; font-size:24px; cursor:pointer;">&times;</button>
+        </div>
+        <p>Confirm receipt of this order?</p>
+        <p><strong>Product:</strong> <span id="receiveProduct"></span></p>
+        <p><strong>Quantity:</strong> <span id="receiveQuantity"></span></p>
+        <button onclick="confirmReceive()" style="background: #28a745;">Yes, Receive Order</button>
+        <button onclick="closeReceiveModal()" style="background: #6c757d;">Cancel</button>
+    </div>
+</div>
+
+<script type="module" src="../.js/delivery.js"></script>
+</body>
+</html>
