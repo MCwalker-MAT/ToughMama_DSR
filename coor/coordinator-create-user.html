@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <link rel="icon" type="image/png" href="../images/title_logo.png">
+    <title>Create User Account - Coordinator</title>
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .info-box {
+            background: #e3f2fd;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border-left: 4px solid #2196F3;
+        }
+        .result-box {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 10px;
+            display: none;
+        }
+        .success {
+            background: #d4edda;
+            color: #155724;
+            border-left: 4px solid #28a745;
+        }
+        .user-id-display {
+            font-size: 24px;
+            font-weight: bold;
+            font-family: monospace;
+            background: white;
+            padding: 10px;
+            border-radius: 8px;
+            text-align: center;
+            margin: 10px 0;
+        }
+        .copy-btn {
+            background: #17a2b8;
+            color: white;
+            margin-top: 5px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            padding: 10px;
+            width: 100%;
+        }
+        .custom-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(5px);
+            z-index: 10000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: fadeIn 0.3s ease;
+        }
+        .modal-content-custom {
+            background: white;
+            border-radius: 24px;
+            width: 90%;
+            max-width: 420px;
+            overflow: hidden;
+            animation: slideUpModal 0.3s ease;
+        }
+        .modal-header-custom {
+            padding: 24px 20px 16px;
+            text-align: center;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        .modal-header-custom i {
+            font-size: 56px;
+            margin-bottom: 12px;
+        }
+        .modal-header-custom h3 {
+            font-size: 22px;
+            margin: 0;
+            color: #1a1a2e;
+        }
+        .modal-body-custom {
+            padding: 24px 20px;
+            text-align: center;
+            color: #555;
+        }
+        .modal-footer-custom {
+            padding: 16px 20px 24px;
+            display: flex;
+            gap: 12px;
+            border-top: 1px solid #f0f0f0;
+        }
+        .modal-footer-custom button {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 12px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .btn-primary-custom {
+            background: linear-gradient(135deg, #DF2E74 0%, #764ba2 100%);
+            color: white;
+        }
+        .btn-secondary-custom {
+            background: #e9ecef;
+            color: #495057;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        @keyframes slideUpModal {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .branch-suggestions {
+            position: relative;
+        }
+        .suggestions-list {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            max-height: 200px;
+            overflow-y: auto;
+            z-index: 1000;
+            display: none;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        .suggestions-list div {
+            padding: 10px 15px;
+            cursor: pointer;
+            border-bottom: 1px solid #f0f0f0;
+            font-size: 14px;
+        }
+        .suggestions-list div:hover {
+            background: #f8f9fa;
+        }
+        .required {
+            color: #dc3545;
+        }
+        small {
+            display: block;
+            color: #666;
+            font-size: 12px;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="box register-box">
+    <h3><i class="fas fa-user-plus"></i> Create User Account</h3>
+    
+    <div class="info-box">
+        <i class="fas fa-info-circle"></i>
+        <strong>Create account for branch user</strong><br>
+        User will receive a verification email and must change password on first login.
+        <br><br>
+        <strong>⚠️ Note:</strong> After creating the user, you will be logged out. 
+        You can log back in as Coordinator with "TM-Coor" / "TM-Coor"
+    </div>
+
+    <div class="input-group">
+        <i class="fas fa-user input-icon"></i>
+        <input type="text" id="fname" placeholder="First Name">
+    </div>
+    
+    <div class="input-group">
+        <i class="fas fa-user input-icon"></i>
+        <input type="text" id="lname" placeholder="Last Name">
+    </div>
+    
+    <div class="input-group">
+        <i class="fas fa-envelope input-icon"></i>
+        <input type="email" id="email" placeholder="Email Address">
+    </div>
+    
+    <div class="input-group">
+        <i class="fas fa-id-card input-icon"></i>
+        <input type="text" id="userId" placeholder="User ID (e.g., JOHNDOE001)">
+    </div>
+    <small>Enter a unique User ID for this user</small>
+    
+    <div class="input-group branch-suggestions">
+        <i class="fas fa-store input-icon"></i>
+        <input type="text" id="branchInput" placeholder="Branch (e.g., SM-BUTUAN, ORTIGAS DS, 0009)" autocomplete="off">
+        <div id="branchSuggestions" class="suggestions-list"></div>
+    </div>
+    <small>Start typing branch name or code for suggestions</small>
+    
+    <div class="input-group password-group">
+        <i class="fas fa-lock input-icon"></i>
+        <input type="password" id="tempPassword" placeholder="Temporary Password" value="Temp123!">
+        <i class="fas fa-eye toggle-password" onclick="togglePassword('tempPassword')"></i>
+    </div>
+    <small>Temporary password (user must change on first login)</small>
+
+    <button id="createUserBtn">
+        <i class="fas fa-save"></i> Create Account
+    </button>
+
+    <div id="resultBox" class="result-box"></div>
+
+    <p style="text-align:center; margin-top: 20px;">
+        <a href="coordinator-dashboard.html"><i class="fas fa-arrow-left"></i> Back to Dashboard</a>
+    </p>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.12.0/firebase-app.js";
+import { getAuth, createUserWithEmailAndPassword, sendEmailVerification, signOut } from "https://www.gstatic.com/firebasejs/12.12.0/firebase-auth.js";
+import { getFirestore, collection, addDoc, query, where, getDocs } from "https://www.gstatic.com/firebasejs/12.12.0/firebase-firestore.js";
+
+const firebaseConfig = {
+    apiKey: "AIzaSyC8ORk1I5Jsk2YdzbwuWVr4OAZ37JSQnBM",
+    authDomain: "sales-tracker-3ef11.firebaseapp.com",
+    projectId: "sales-tracker-3ef11"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+// Branch reference data for suggestions
+const branchReference = [
+    { code: "0009", name: "ORTIGAS DS" },
+    { code: "0148", name: "BATANGAS DS" },
+    { code: "6897", name: "BICUTAN DS" },
+    { code: "6125", name: "BUTUAN2 DS" },
+    { code: "6116", name: "CALAMBA DS" },
+    { code: "6118", name: "CDO" },
+    { code: "6113", name: "FAIRVIEW DS" },
+    { code: "0073", name: "LAS PINAS DS" },
+    { code: "6123", name: "LEGASPI2 DS" },
+    { code: "6114", name: "LUCENA DS" },
+    { code: "0134", name: "MARILAO DS" },
+    { code: "0006", name: "NORTH EDSA DS" },
+    { code: "0094", name: "PAMPANGA DS" },
+    { code: "0432", name: "ROSARIO DS" },
+    { code: "6121", name: "ROXAS CITY2 DS" },
+    { code: "5302", name: "SM BACOOR" },
+    { code: "3067", name: "SM MINDPRO" },
+    { code: "5311", name: "SM NAGA" },
+    { code: "6115", name: "SUCAT DS" },
+    { code: "6129", name: "TANZA2 DS" },
+    { code: "6128", name: "TUGUEGARAO2" },
+    { code: "2267", name: "PUERTO PRINCESA" }
+];
+
+// Setup branch suggestions
+const branchInput = document.getElementById("branchInput");
+const suggestionsDiv = document.getElementById("branchSuggestions");
+
+if (branchInput) {
+    branchInput.addEventListener("input", function() {
+        const searchTerm = this.value.toLowerCase().trim();
+        
+        if (searchTerm === "") {
+            suggestionsDiv.style.display = "none";
+            return;
+        }
+        
+        const matches = branchReference.filter(branch => 
+            branch.name.toLowerCase().includes(searchTerm) || 
+            branch.code.toLowerCase().includes(searchTerm)
+        );
+        
+        if (matches.length > 0) {
+            suggestionsDiv.innerHTML = "";
+            matches.forEach(match => {
+                const div = document.createElement("div");
+                div.innerHTML = `<strong>${match.code}</strong> - ${match.name}`;
+                div.onclick = () => {
+                    branchInput.value = match.name;
+                    suggestionsDiv.style.display = "none";
+                };
+                suggestionsDiv.appendChild(div);
+            });
+            suggestionsDiv.style.display = "block";
+        } else {
+            suggestionsDiv.innerHTML = `<div style="color:#999;"><i class="fas fa-plus"></i> Use "${searchTerm}" as branch name</div>`;
+            suggestionsDiv.style.display = "block";
+            
+            const customDiv = suggestionsDiv.querySelector("div");
+            if (customDiv) {
+                customDiv.onclick = () => {
+                    branchInput.value = searchTerm.toUpperCase();
+                    suggestionsDiv.style.display = "none";
+                };
+            }
+        }
+    });
+    
+    document.addEventListener("click", function(e) {
+        if (branchInput && !branchInput.contains(e.target) && !suggestionsDiv.contains(e.target)) {
+            suggestionsDiv.style.display = "none";
+        }
+    });
+}
+
+function showAlert(message, type = 'info') {
+    return new Promise((resolve) => {
+        const icons = {
+            success: '<i class="fas fa-check-circle" style="color:#28a745;"></i>',
+            error: '<i class="fas fa-times-circle" style="color:#dc3545;"></i>',
+            warning: '<i class="fas fa-exclamation-triangle" style="color:#ffc107;"></i>',
+            info: '<i class="fas fa-info-circle" style="color:#17a2b8;"></i>'
+        };
+        
+        const titles = {
+            success: 'Success!',
+            error: 'Error!',
+            warning: 'Warning!',
+            info: 'Information'
+        };
+        
+        const modal = document.createElement('div');
+        modal.className = 'custom-modal';
+        modal.innerHTML = `
+            <div class="modal-content-custom">
+                <div class="modal-header-custom">
+                    ${icons[type]}
+                    <h3>${titles[type]}</h3>
+                </div>
+                <div class="modal-body-custom">
+                    <p>${message}</p>
+                </div>
+                <div class="modal-footer-custom">
+                    <button class="btn-primary-custom">OK</button>
+                </div>
+            </div>
+        `;
+        
+        document.body.appendChild(modal);
+        
+        const okBtn = modal.querySelector('button');
+        okBtn.onclick = () => {
+            modal.remove();
+            resolve();
+        };
+    });
+}
+
+async function createUser() {
+    const fname = document.getElementById("fname").value.trim();
+    const lname = document.getElementById("lname").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const userId = document.getElementById("userId").value.trim();
+    const branch = document.getElementById("branchInput").value.trim();
+    const tempPassword = document.getElementById("tempPassword").value;
+    
+    // Validation
+    if (!fname || !lname || !email || !userId || !branch) {
+        await showAlert("Please fill all fields", "warning");
+        return;
+    }
+    
+    if (tempPassword.length < 6) {
+        await showAlert("Password must be at least 6 characters", "warning");
+        return;
+    }
+    
+    // Check if User ID already exists
+    const userIdQuery = query(collection(db, "users"), where("userId", "==", userId));
+    const userIdSnap = await getDocs(userIdQuery);
+    
+    if (!userIdSnap.empty) {
+        await showAlert(`User ID "${userId}" already exists. Please use a different User ID.`, "error");
+        return;
+    }
+    
+    const button = document.getElementById("createUserBtn");
+    const originalText = button.innerHTML;
+    button.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Creating...';
+    button.disabled = true;
+    
+    const resultBox = document.getElementById("resultBox");
+    
+    try {
+        // Create the new user account
+        const userCred = await createUserWithEmailAndPassword(auth, email, tempPassword);
+        const newUser = userCred.user;
+        
+        // Save user data to Firestore with custom User ID
+        await addDoc(collection(db, "users"), {
+            uid: newUser.uid,
+            fname: fname,
+            lname: lname,
+            email: email,
+            userId: userId,
+            branch: branch,
+            role: "user",
+            needsPasswordChange: true,
+            emailVerified: false,
+            createdAt: new Date()
+        });
+        
+        // Send verification email to new user
+        await sendEmailVerification(newUser);
+        
+        // Store user info to show after logout
+        const userInfo = {
+            userId: userId,
+            email: email,
+            tempPassword: tempPassword,
+            fname: fname,
+            lname: lname,
+            branch: branch
+        };
+        localStorage.setItem("lastCreatedUser", JSON.stringify(userInfo));
+        
+        // Display success message
+        resultBox.style.display = "block";
+        resultBox.className = "result-box success";
+        resultBox.innerHTML = `
+            <i class="fas fa-check-circle"></i>
+            <strong>Account Created Successfully!</strong><br><br>
+            <div class="user-id-display">
+                ${userId}
+            </div>
+            <button class="copy-btn" onclick="window.copyUserId('${userId}')">
+                <i class="fas fa-copy"></i> Copy User ID
+            </button>
+            <hr>
+            <strong>User Details:</strong><br>
+            Name: ${fname} ${lname}<br>
+            Email: ${email}<br>
+            Branch: ${branch}<br>
+            User ID: ${userId}<br>
+            Temp Password: ${tempPassword}<br><br>
+            ⚠️ User must verify email before first login<br>
+            ⚠️ User will be forced to change password on first login
+        `;
+        
+        await showAlert(`User "${userId}" created successfully! You will now be logged out.`, "success");
+        
+        // Clear coordinator session
+        sessionStorage.removeItem("coordinatorLoggedIn");
+        sessionStorage.removeItem("userRole");
+        
+        // Sign out the coordinator
+        await signOut(auth);
+        
+        // Clear form
+        document.getElementById("fname").value = "";
+        document.getElementById("lname").value = "";
+        document.getElementById("email").value = "";
+        document.getElementById("userId").value = "";
+        document.getElementById("branchInput").value = "";
+        document.getElementById("tempPassword").value = "Temp123!";
+        
+        // Redirect to index.html for new user to login
+        window.location.href = "../index.html";
+        
+    } catch(e) {
+        console.error("Error:", e);
+        
+        let errorMessage = e.message;
+        if (errorMessage.includes("email-already-in-use")) {
+            errorMessage = "Email already in use. Please use a different email address.";
+        } else if (errorMessage.includes("invalid-email")) {
+            errorMessage = "Invalid email format. Please enter a valid email address.";
+        }
+        
+        resultBox.style.display = "block";
+        resultBox.className = "result-box";
+        resultBox.style.background = "#f8d7da";
+        resultBox.style.color = "#721c24";
+        resultBox.innerHTML = `<i class="fas fa-exclamation-triangle"></i> Error: ${errorMessage}`;
+        await showAlert("Error: " + errorMessage, "error");
+        button.innerHTML = originalText;
+        button.disabled = false;
+    }
+};
+
+window.copyUserId = function(userId) {
+    navigator.clipboard.writeText(userId);
+    showAlert("User ID copied: " + userId, "success");
+};
+
+window.togglePassword = function(inputId) {
+    const input = document.getElementById(inputId);
+    const icon = event.target;
+    if (input.type === "password") {
+        input.type = "text";
+        icon.classList.remove("fa-eye");
+        icon.classList.add("fa-eye-slash");
+    } else {
+        input.type = "password";
+        icon.classList.remove("fa-eye-slash");
+        icon.classList.add("fa-eye");
+    }
+};
+
+// Attach event listener to button
+document.getElementById("createUserBtn").addEventListener("click", createUser);
+</script>
+</body>
+</html>

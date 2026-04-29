@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <link rel="icon" type="image/png" href="./images/title_logo.png">
+    <title>Login</title>
+    
+    <link rel="stylesheet" href="./css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .role-badge {
+            text-align: center;
+            margin-top: 10px;
+            font-size: 12px;
+            color: #666;
+            padding: 10px;
+            background: #f5f5f5;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="box">
+    <div class="logo-header">
+        <img src="./images/toughmama.png" alt="toughmama_logo">
+    </div>
+
+    <div class="input-group">
+        <i class="fas fa-user input-icon"></i>
+        <input type="text" id="userId" placeholder="User ID">
+    </div>
+    
+    <div class="input-group password-group">
+        <i class="fas fa-lock input-icon"></i>
+        <input type="password" id="password" placeholder="Password">
+        <i class="fas fa-eye toggle-password" onclick="togglePassword('password')"></i>
+    </div>
+
+    <button onclick="login()">Login</button>
+
+    <p style="text-align:center;">
+        <a href="./.path/forgot.html">Forgot Password?</a>
+        <br>
+        <br>
+        <small>Daily Sales Monitoring System.</small>
+        <small>Designed by Matt📍</small>
+    </p>
+    
+</div>
+
+<script type="module" src="./.js/script.js"></script>
+</body>
+</html>

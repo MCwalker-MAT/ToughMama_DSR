@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <link rel="icon" type="image/png" href="../images/title_logo.png">
+    <title>Create User Account - Coordinator</title>
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .branch-group {
+            margin: 15px 0;
+        }
+        .branch-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #333;
+        }
+        .info-note {
+            background: #e3f2fd;
+            padding: 12px;
+            border-radius: 8px;
+            margin: 15px 0;
+            font-size: 13px;
+            color: #1565c0;
+        }
+        .info-note i {
+            margin-right: 8px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="box register-box">
+    <h3><i class="fas fa-user-plus"></i> Create User Account</h3>
+    <p class="info-note">
+        <i class="fas fa-info-circle"></i> 
+        Create accounts for branch users. The User ID will be displayed after creation - provide this to the user.
+    </p>
+
+    <div class="input-group">
+        <i class="fas fa-user input-icon"></i>
+        <input type="text" id="fname" placeholder="First Name">
+    </div>
+    
+    <div class="input-group">
+        <i class="fas fa-user input-icon"></i>
+        <input type="text" id="lname" placeholder="Last Name">
+    </div>
+    
+    <div class="input-group">
+        <i class="fas fa-envelope input-icon"></i>
+        <input type="email" id="email" placeholder="Email Address">
+    </div>
+    
+    <div class="branch-group">
+        <label><i class="fas fa-store"></i> Select Branch</label>
+        <select id="branchSelect" class="branch-select">
+            <option value="">Select Branch</option>
+            <option value="SM-BUTUAN">SM BUTUAN</option>
+            <option value="SM-PAMPANGA">SM PAMPANGA</option>
+            <option value="SM-BICUTAN">SM BICUTAN</option>
+            <option value="SM-CDO">SM CDO</option>
+            <option value="SM-DAVAO">SM DAVAO</option>
+            <option value="SM-CEBU">SM CEBU</option>
+            <option value="SM-MEGAMALL">SM MEGAMALL</option>
+            <option value="SM-NORTH">SM NORTH EDSA</option>
+            <option value="SM-SOUTH MALL">SM SOUTH MALL</option>
+            <option value="GAISANO">GAISANO</option>
+            <option value="ROBINSONS">ROBINSONS</option>
+        </select>
+    </div>
+    
+    <div class="input-group password-group">
+        <i class="fas fa-lock input-icon"></i>
+        <input type="password" id="password" placeholder="Temporary Password">
+        <i class="fas fa-eye toggle-password" onclick="togglePassword('password')"></i>
+    </div>
+    <small>Temporary password - User must change on first login</small>
+
+    <button onclick="createUserAccount()">Create Account</button>
+
+    <p style="text-align:center; margin-top: 20px;">
+        <a href="coordinator-dashboard.html"><i class="fas fa-arrow-left"></i> Back to Dashboard</a>
+    </p>
+</div>
+
+<script type="module" src="../.js/coordinator.js"></script>
+</body>
+</html>
